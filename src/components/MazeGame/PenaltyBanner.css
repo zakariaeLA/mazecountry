@@ -1,0 +1,134 @@
+.penalty-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    animation: penalty-fade 0.3s ease;
+}
+
+@keyframes penalty-fade {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.penalty-popup__inner {
+    max-width: 480px;
+    width: 90%;
+    padding: 2rem 2.5rem;
+    border-radius: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 60px hsl(0 0% 0% / 0.6);
+}
+
+/* Permanent malus style — red/destructive */
+.penalty-popup--malus .penalty-popup__inner {
+    background: hsl(var(--card) / 0.95);
+    border: 2px solid hsl(var(--destructive) / 0.7);
+    box-shadow:
+        0 0 40px hsl(var(--destructive) / 0.4),
+        0 0 80px hsl(var(--destructive) / 0.15);
+}
+
+.penalty-popup--malus .penalty-popup__label {
+    color: hsl(var(--destructive));
+    text-shadow: 0 0 12px hsl(var(--destructive) / 0.6);
+}
+
+/* Prank style — gold/chaos */
+.penalty-popup--prank .penalty-popup__inner {
+    background: hsl(var(--card) / 0.95);
+    border: 2px solid hsl(var(--accent) / 0.8);
+    box-shadow:
+        0 0 40px hsl(var(--accent) / 0.35),
+        0 0 80px hsl(275 100% 65% / 0.15);
+}
+
+.penalty-popup--prank .penalty-popup__label {
+    color: hsl(var(--accent));
+    text-shadow: 0 0 12px hsl(var(--accent) / 0.6);
+    animation: prank-wobble 0.4s ease infinite alternate;
+}
+
+@keyframes prank-wobble {
+    from {
+        transform: rotate(-2deg) scale(1);
+    }
+
+    to {
+        transform: rotate(2deg) scale(1.04);
+    }
+}
+
+.penalty-popup__label {
+    font-family: "Fredoka", sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.penalty-popup__msg {
+    font-size: 0.95rem;
+    color: hsl(var(--muted-foreground));
+    line-height: 1.6;
+    margin: 0;
+    white-space: pre-line;
+}
+
+.penalty-countdown {
+    display: block;
+    font-family: "Fredoka", sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: hsl(var(--destructive));
+    text-shadow: 0 0 16px hsl(var(--destructive) / 0.7);
+    margin-top: 0.25rem;
+    min-height: 3rem;
+}
+
+/* ── Active effects badge row ── */
+.penalty-active-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0 0.5rem;
+}
+
+.penalty-badge {
+    background: hsl(var(--destructive) / 0.12);
+    border: 1px solid hsl(var(--destructive) / 0.35);
+    color: hsl(var(--destructive));
+    border-radius: 6px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.78rem;
+    font-family: "Fredoka", sans-serif;
+    font-weight: 600;
+    animation: badge-in 0.3s ease;
+}
+
+@keyframes badge-in {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

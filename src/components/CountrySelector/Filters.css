@@ -1,0 +1,62 @@
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    
+}
+
+.filters input,
+.filters select {
+    background: hsl(var(--card) / 0.8);
+    border: 1px solid hsl(var(--border) / 0.6);
+    color: hsl(var(--foreground));
+    border-radius: 8px;
+    padding: 0.5rem 2.5rem 0.5rem 0.9rem;
+    font-size: 0.9rem;
+    font-family: "Inter", sans-serif;
+    backdrop-filter: blur(8px);
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    min-width: 180px;
+    width: 300px;
+    min-height: 30px;
+    
+}
+
+.filters input {
+    background: url('../../assets/search.png') no-repeat 0.75rem center / 16px 16px;
+    color: hsl(var(--foreground));
+    padding-left: 2.5rem;
+    cursor:text;
+}
+
+.filters input::placeholder {
+    color: hsl(var(--muted-foreground));
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 2px hsl(var(--primary) / 0.25), var(--shadow-neon-cyan);
+}
+
+.filters select option {
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+}
+
+button {
+    background: hsl(var(--card) / 0.8);
+    border: 1px solid hsl(var(--border) / 0.6);
+    color: hsl(var(--foreground));
+    border-radius: 8px;
+    padding: 0.5rem 1.5rem;
+    font-size: 0.9rem;
+    font-family: "Inter", sans-serif;
+    backdrop-filter: blur(8px);
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}

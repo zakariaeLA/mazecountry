@@ -1,0 +1,238 @@
+.victory-overlay {
+    position: fixed;
+    inset: 0;
+    background: hsl(var(--background) / 0.88);
+    backdrop-filter: blur(14px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    animation: fade-in 0.4s ease;
+}
+
+/* Ambient glowing orbs behind the card */
+.victory-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 55% 45% at 18% 28%, hsl(45 100% 55% / 0.13) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 45% at 82% 72%, hsl(185 100% 50% / 0.13) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 50% 50%, hsl(320 100% 60% / 0.07) 0%, transparent 70%);
+    pointer-events: none;
+    animation: orbs-drift 8s ease-in-out infinite alternate;
+}
+
+@keyframes orbs-drift {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.1) rotate(4deg);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.victory-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 2.5rem 3rem;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    animation: pop-in 0.55s cubic-bezier(0.22, 1.65, 0.36, 1);
+}
+
+@keyframes pop-in {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.victory-emoji {
+    font-size: 3.5rem;
+    line-height: 1;
+    filter: drop-shadow(0 0 16px hsl(45 100% 55% / 0.8));
+    animation: spin-once 0.6s ease 0.2s both;
+}
+
+@keyframes spin-once {
+    from {
+        transform: rotate(-20deg) scale(0.6);
+    }
+
+    to {
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+.victory-title {
+    font-family: "Fredoka", sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    margin: 0;
+}
+
+.victory-subtitle {
+    color: hsl(var(--muted-foreground));
+    font-size: 1rem;
+    margin: 0;
+}
+
+.victory-country {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.victory-flag {
+    width: 160px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.5), 0 6px 20px hsl(0 0% 0% / 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.victory-flag:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 40px hsl(var(--primary) / 0.7), 0 8px 24px hsl(0 0% 0% / 0.6);
+}
+
+.victory-country-name {
+    font-family: "Fredoka", sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: hsl(var(--primary));
+    text-shadow: var(--shadow-neon-cyan);
+}
+
+.victory-meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: hsl(var(--muted-foreground));
+}
+
+.victory-stats {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.victory-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    background: hsl(var(--card) / 0.85);
+    border: 1px solid hsl(var(--primary) / 0.3);
+    border-radius: 14px;
+    padding: 0.85rem 1.4rem;
+    min-width: 95px;
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.1), inset 0 1px 0 hsl(var(--primary) / 0.1);
+    transition: box-shadow 0.25s, transform 0.2s;
+}
+
+.victory-stat:hover {
+    box-shadow: 0 0 28px hsl(var(--primary) / 0.28), inset 0 1px 0 hsl(var(--primary) / 0.2);
+    transform: translateY(-2px);
+}
+
+.victory-stat__icon {
+    font-size: 1.4rem;
+}
+
+.victory-stat__value {
+    font-family: "Fredoka", sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: hsl(var(--primary));
+    text-shadow: 0 0 12px hsl(var(--primary) / 0.6);
+    line-height: 1;
+}
+
+.victory-stat__label {
+    font-size: 0.75rem;
+    color: hsl(var(--muted-foreground));
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.victory-perfect {
+    font-family: "Fredoka", sans-serif;
+    font-size: 1.25rem;
+    color: hsl(var(--accent));
+    text-shadow: 0 0 12px hsl(var(--accent) / 0.7);
+    margin: 0;
+    animation: perfect-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes perfect-pulse {
+
+    0%,
+    100% {
+        text-shadow: 0 0 12px hsl(var(--accent) / 0.7);
+        letter-spacing: 0.01em;
+    }
+
+    50% {
+        text-shadow: 0 0 28px hsl(var(--accent) / 1), 0 0 50px hsl(var(--accent) / 0.4);
+        letter-spacing: 0.04em;
+    }
+}
+
+.victory-btn {
+    margin-top: 0.5rem;
+    padding: 0.75rem 2.75rem;
+    background: var(--gradient-player);
+    color: hsl(var(--primary-foreground));
+    border: none;
+    border-radius: 12px;
+    font-family: "Fredoka", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow-neon-cyan), 0 4px 18px hsl(185 100% 50% / 0.3);
+    transition: filter 0.2s, transform 0.15s, box-shadow 0.2s;
+    letter-spacing: 0.06em;
+}
+
+.victory-btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-neon-cyan), 0 10px 28px hsl(185 100% 50% / 0.5);
+}
+
+.victory-btn:active {
+    transform: scale(0.96) translateY(0);
+    filter: brightness(0.95);
+}

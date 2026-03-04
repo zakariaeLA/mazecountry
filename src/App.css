@@ -1,0 +1,95 @@
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.filters input,
+.filters select {
+    background: hsl(var(--card) / 0.8);
+    border: 1px solid hsl(var(--border) / 0.6);
+    color: hsl(var(--foreground));
+    border-radius: 8px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.9rem;
+    font-family: "Inter", sans-serif;
+    backdrop-filter: blur(8px);
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    min-width: 180px;
+    cursor: pointer;
+}
+
+.filters input::placeholder {
+    color: hsl(var(--muted-foreground));
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 2px hsl(var(--primary) / 0.25), var(--shadow-neon-cyan);
+}
+
+.filters select option {
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2rem;
+    padding: 1.5rem;
+    align-items: start;
+}
+
+#root {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2rem;
+    text-align: center;
+}
+
+h1 {
+    font-family: "Fredoka", sans-serif;
+    font-size: 3.2rem;
+    font-weight: 700;
+    background: var(--gradient-chaos);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 0.2rem;
+    letter-spacing: 0.04em;
+    filter: drop-shadow(0 0 24px hsl(320 100% 60% / 0.45));
+}
+
+.app-subtitle {
+    font-size: 0.95rem;
+    color: hsl(var(--muted-foreground));
+    margin: 0 0 1.75rem;
+    letter-spacing: 0.03em;
+}
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-bottom: 0.25rem;
+}
+
+.app-logo {
+    height: 72px;
+    width: auto;
+    border-radius: 50%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 18px hsl(320 100% 60% / 0.5));
+    animation: logo-float 4s ease-in-out infinite;
+}
+
+@keyframes logo-float {
+    0%, 100% { transform: translateY(0);    }
+    50%       { transform: translateY(-6px); }
+}

@@ -1,0 +1,273 @@
+/* ── CSS variable for wall color (easy to tweak) ── */
+.maze-wrapper {
+    --wall-color: hsl(185 100% 58% / 0.9);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    outline: none;
+}
+
+/* Shake punishment animation */
+.maze-wrapper--shake {
+    animation: maze-shake 0.45s ease;
+}
+
+@keyframes maze-shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    15% {
+        transform: translateX(-10px) rotate(-1deg);
+    }
+
+    30% {
+        transform: translateX(10px) rotate(1deg);
+    }
+
+    45% {
+        transform: translateX(-8px) rotate(-0.8deg);
+    }
+
+    60% {
+        transform: translateX(8px) rotate(0.8deg);
+    }
+
+    75% {
+        transform: translateX(-4px);
+    }
+
+    90% {
+        transform: translateX(4px);
+    }
+}
+
+.maze-back-btn {
+    display: none;
+}
+
+/* removed – ESC key used instead */
+
+/* ── Game HUD header ── */
+.maze-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(620px, 100%);
+    padding: 0.55rem 1.1rem;
+    background: hsl(var(--card) / 0.8);
+    border: 1px solid hsl(var(--primary) / 0.25);
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+    gap: 0.75rem;
+}
+
+.maze-hud-left {
+    display: flex;
+    gap: 1.1rem;
+}
+
+.maze-hud-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+.maze-hud-label {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: hsl(var(--muted-foreground));
+    white-space: nowrap;
+}
+
+.maze-hud-value {
+    font-family: "Fredoka", sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: hsl(var(--primary));
+    text-shadow: 0 0 10px hsl(var(--primary) / 0.8);
+    line-height: 1.1;
+}
+
+.maze-hud-value--errors {
+    color: hsl(var(--destructive));
+    text-shadow: 0 0 10px hsl(var(--destructive) / 0.8);
+}
+
+.maze-esc-hint {
+    font-size: 0.68rem;
+    color: hsl(var(--muted-foreground) / 0.55);
+    font-style: italic;
+    white-space: nowrap;
+}
+
+.maze-mute-btn {
+    background: none;
+    border: 1px solid hsl(var(--border) / 0.4);
+    border-radius: 8px;
+    padding: 0.2rem 0.45rem;
+    font-size: 1rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: border-color 0.2s, opacity 0.2s;
+    opacity: 0.7;
+}
+
+.maze-mute-btn:hover {
+    border-color: hsl(var(--primary) / 0.5);
+    opacity: 1;
+}
+
+.maze-mute-btn--muted {
+    opacity: 0.35;
+}
+
+.maze-objective {
+    font-size: 1rem;
+    color: hsl(var(--foreground));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    flex-wrap: nowrap;
+    flex: 1;
+    margin: 0;
+}
+
+.maze-target {
+    color: hsl(var(--primary));
+    text-shadow: 0 0 8px hsl(var(--primary) / 0.7);
+}
+
+.maze-target-flag {
+    height: 24px;
+    border-radius: 3px;
+    box-shadow: 0 0 6px hsl(0 0% 0% / 0.5);
+}
+
+.maze-hint {
+    font-size: 0.8rem;
+    color: hsl(var(--muted-foreground));
+    margin-top: 0.25rem;
+}
+
+.maze-door-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: hsl(var(--card) / 0.9);
+    border: 1px solid hsl(var(--primary) / 0.6);
+    border-radius: 10px;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.95rem;
+    color: hsl(var(--foreground));
+    box-shadow: 0 0 16px hsl(var(--primary) / 0.3);
+    animation: banner-pop 0.2s ease;
+}
+
+@keyframes banner-pop {
+    from {
+        transform: scale(0.92);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.maze-enter-hint {
+    font-size: 0.8rem;
+    color: hsl(var(--primary));
+    opacity: 0.85;
+    font-style: italic;
+}
+
+/* ── Maze grid ── */
+.maze-grid {
+    position: relative;
+    background: hsl(240 20% 4%);
+    border-radius: 6px;
+    box-shadow:
+        0 0 0 2px hsl(185 100% 55% / 0.7),
+        0 0 60px hsl(185 100% 50% / 0.25),
+        0 0 120px hsl(185 100% 50% / 0.1);
+    outline: none;
+    overflow: hidden;
+    cursor: default;
+}
+
+/* ── Individual cells ── */
+.maze-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    transition: background 0.15s;
+}
+
+/* Regular door - magenta */
+.maze-cell--door {
+    background: hsl(320 100% 60% / 0.08);
+}
+
+/* Target door - gold */
+.maze-cell--target-door {
+    background: hsla(45, 97%, 26%, 0.26);
+}
+
+/* Player cell */
+.maze-cell--player {
+    background: hsl(145 80% 45% / 0.2);
+}
+
+.maze-cell__door-icon {
+    line-height: 1;
+    filter: drop-shadow(0 0 4px hsl(320 100% 60% / 0.8));
+}
+
+.maze-cell__flag {
+    width: 80%;
+    height: 70%;
+    object-fit: cover;
+    border-radius: 3px;
+    opacity: 0.85;
+    box-shadow: 0 0 6px hsla(195, 100%, 56%, 0.5);
+}
+
+.maze-cell__player-icon {
+    line-height: 1;
+    animation: player-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes player-pulse {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 4px hsl(145 80% 45% / 0.7));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 10px hsl(145 80% 45% / 1));
+    }
+}
+
+/* ── Flashlight darkness overlay ── */
+.maze-flashlight {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    border-radius: inherit;
+    /* transition gives a smooth "light moves with you" feel */
+    transition: background 0.1s linear;
+}
